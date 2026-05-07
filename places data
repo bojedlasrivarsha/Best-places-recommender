@@ -1,0 +1,58 @@
+# Data Structure Initialization
+places_data = {
+    "beaches": [
+        ("Maldives", "Crystal clear waters and luxury resorts"),
+        ("Bora Bora", "Romantic overwater bungalows"),
+        ("Miami", "Vibrant nightlife and sandy shores")
+    ],
+    "mountains": [
+        ("Swiss Alps", "Skiing and breathtaking views"),
+        ("Himalayas", "Adventure trekking and serene landscapes"),
+        ("Rocky Mountains", "Diverse wildlife and hiking trails")
+    ],
+    "historical": [
+        ("Machu Picchu", "Ancient Inca city in Peru"),
+        ("Great Wall of China", "Iconic architectural wonder"),
+        ("Rome", "Historic ruins and Roman culture")
+    ],
+    "adventure": [
+        ("Amazon Rainforest", "Wildlife exploration and boat rides"),
+        ("Grand Canyon", "River rafting and hiking"),
+        ("New Zealand", "Extreme sports and stunning scenery")
+    ]
+}
+
+# Available Categories
+categories = set(places_data.keys())
+
+# User Preferences Function
+def get_places_to_visit():
+    print("Welcome to the Best Places to Visit App!")
+    print("\nHere are the available categories:")
+    for category in categories:
+        print(f"- {category.capitalize()}")
+
+    # Get user choice
+    user_choice = input("\nEnter a category you're interested in: ").strip().lower()
+    
+    if user_choice in categories:
+        print(f"\nTop places for {user_choice.capitalize()}:")
+        for index, (place, description) in enumerate(places_data[user_choice], start=1):
+            print(f"{index}. {place} - {description}")
+        
+        # Get user's selection
+        selection = input("\nEnter the number of the place to learn more (or 'all' to see all): ").strip()
+        if selection.lower() == "all":
+            print("\nFull list of places:")
+            for place, description in places_data[user_choice]:
+                print(f"- {place}: {description}")
+        elif selection.isdigit() and 1 <= int(selection) <= len(places_data[user_choice]):
+            place, description = places_data[user_choice][int(selection) - 1]
+            print(f"\nYou selected: {place} - {description}")
+        else:
+            print("\nInvalid selection!")
+    else:
+        print("\nInvalid category! Please try again.")
+
+# Run the app
+get_places_to_visit()
